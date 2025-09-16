@@ -1,0 +1,139 @@
+.webdev-hero-modern {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto 32px auto;
+  padding: 56px 24px 36px 24px;
+  background: linear-gradient(120deg, #e3eafc 0%, #f8fafc 100%);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px rgba(37,117,252,0.08);
+  text-align: center;
+  position: relative;
+  color: var(--text);
+}
+.webdev-hero-modern h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 18px;
+  letter-spacing: -1px;
+  font-family: 'Poppins', 'Inter', sans-serif;
+}
+.webdev-hero-modern p {
+  font-size: 1.25rem;
+  color: var(--text);
+  margin-bottom: 0;
+  font-weight: 400;
+  line-height: 1.6;
+}
+.webdev-hero-modern::after {
+  content: "";
+  position: absolute;
+  right: 32px;
+  bottom: 18px;
+  width: 80px;
+  height: 80px;
+  background: rgba(37,117,252,0.08);
+  border-radius: 50%;
+  z-index: 0;
+}
+@media (max-width: 700px) {
+  .webdev-hero-modern {
+    padding: 32px 8px 18px 8px;
+    border-radius: 12px;
+  }
+  .webdev-hero-modern h1 {
+    font-size: 2rem;
+  }
+  .webdev-hero-modern::after {
+    right: 8px;
+    bottom: 8px;
+    width: 48px;
+    height: 48px;
+  }
+}
+/* --- Modern Professional Positioning & Alignment Utilities --- */
+.container, .section, .hero, .services-overview, .portfolio-grid, .testimonials, .cta {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	margin-left: auto;
+	margin-right: auto;
+}
+.section-title, h1, h2, h3 {
+	text-align: center;
+	margin-left: auto;
+	margin-right: auto;
+	max-width: 800px;
+}
+.hero .container {
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+	gap: 48px;
+}
+.hero .left {
+	flex: 1 1 0;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: center;
+	min-width: 320px;
+	max-width: 540px;
+	padding: 0 12px;
+}
+.hero-card {
+	flex: 1 1 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-width: 280px;
+	max-width: 420px;
+	margin: 0 12px;
+}
+.services {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 32px;
+	width: 100%;
+	margin: 0 auto;
+}
+.portfolio-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+	gap: 32px;
+	width: 100%;
+	margin: 0 auto;
+}
+.testimonials {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+	gap: 32px;
+	width: 100%;
+	margin: 0 auto;
+}
+.cta .container {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+}
+@media (max-width: 900px) {
+	.hero .container {
+		flex-direction: column;
+		gap: 24px;
+		align-items: center;
+	}
+	.hero .left, .hero-card {
+		max-width: 100%;
+		min-width: 0;
+		padding: 0;
+		margin: 0;
+	}
+	.services, .portfolio-grid, .testimonials {
+		grid-template-columns: 1fr;
+		gap: 18px;
+	}
+}

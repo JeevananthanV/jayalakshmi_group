@@ -1,0 +1,208 @@
+/* --- Reveal Animations --- */
+.reveal[data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+/* --- EXTRA ANIMATIONS --- */
+@keyframes bounceIn {
+  0% { opacity: 0; transform: scale(0.8) translateY(40px); }
+  60% { opacity: 1; transform: scale(1.05) translateY(-8px); }
+  80% { transform: scale(0.98) translateY(4px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+.bounce-in { animation: bounceIn 700ms cubic-bezier(.2,.9,.3,1) both; }
+
+@keyframes rotateIn {
+  0% { opacity: 0; transform: rotate(-90deg) scale(0.8); }
+  100% { opacity: 1; transform: rotate(0deg) scale(1); }
+}
+.rotate-in { animation: rotateIn 600ms cubic-bezier(.2,.9,.3,1) both; }
+
+@keyframes zoomIn {
+  0% { opacity: 0; transform: scale(0.7); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.zoom-in { animation: zoomIn 520ms cubic-bezier(.2,.9,.3,1) both; }
+
+@keyframes flipInX {
+  0% { opacity: 0; transform: perspective(400px) rotateX(90deg); }
+  100% { opacity: 1; transform: perspective(400px) rotateX(0deg); }
+}
+.flip-in-x { animation: flipInX 680ms cubic-bezier(.2,.9,.3,1) both; }
+
+@keyframes flipInY {
+  0% { opacity: 0; transform: perspective(400px) rotateY(90deg); }
+  100% { opacity: 1; transform: perspective(400px) rotateY(0deg); }
+}
+.flip-in-y { animation: flipInY 680ms cubic-bezier(.2,.9,.3,1) both; }
+
+/* Utility classes for new animations */
+.animate-bounce { animation: bounceIn 700ms cubic-bezier(.2,.9,.3,1) both; }
+.animate-rotate { animation: rotateIn 600ms cubic-bezier(.2,.9,.3,1) both; }
+.animate-zoom { animation: zoomIn 520ms cubic-bezier(.2,.9,.3,1) both; }
+.animate-flip-x { animation: flipInX 680ms cubic-bezier(.2,.9,.3,1) both; }
+.animate-flip-y { animation: flipInY 680ms cubic-bezier(.2,.9,.3,1) both; }
+/* animations.css - reusable keyframes and animation utilities */
+
+/* Fade in */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px);}
+  to { opacity: 1; transform: none;}
+}
+.fade-in { animation: fadeIn 520ms cubic-bezier(.2,.9,.3,1) both; }
+
+/* Slide up */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px);}
+  to { opacity: 1; transform: none;}
+}
+.slide-up { animation: slideUp 640ms cubic-bezier(.2,.9,.3,1) both; }
+
+/* Float subtle */
+@keyframes floaty {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.floaty { animation: floaty 6s ease-in-out infinite; }
+
+/* Pulse */
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.03); opacity: 0.95; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.pulse { animation: pulse 2.6s ease-in-out infinite; }
+
+/* Shimmer (for placeholders) */
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0.03) 100%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+/* Underline grow */
+@keyframes underlineGrow {
+  from { background-size: 0 2px; }
+  to { background-size: 100% 2px; }
+}
+.underline-anim::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -4px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+  background-size: 0 2px;
+  background-repeat: no-repeat;
+  transition: background-size 360ms cubic-bezier(.2,.9,.3,1);
+}
+.underline-anim:hover::after { background-size: 100% 2px; }
+
+/* Reduced motion: respect user preference */
+@media (prefers-reduced-motion: reduce) {
+  .fade-in, .slide-up, .floaty, .pulse, .shimmer { animation: none !important; }
+}
+
+/* Utility helpers for triggering animations with delay */
+.animate-delay-100 { animation-delay: 100ms; }
+.animate-delay-200 { animation-delay: 200ms; }
+.animate-delay-300 { animation-delay: 300ms; }
+.animate-delay-400 { animation-delay: 400ms; }
+.animate-delay-500 { animation-delay: 500ms; }
+
+/* Small helper: will-change for animated elements to improve performance */
+.animate-optimise { will-change: transform, opacity; }
+
+/* -----------------------
+   Auto-applied entrance animations (subtle & professional)
+   ----------------------- */
+
+/* Start states for targeted elements */
+.hero h1,
+.hero p,
+.hero .actions .btn,
+.services .service,
+.portfolio-grid .work,
+.jl-footer-modern .social-icons a,
+.brand .logo {
+  opacity: 0;
+  transform: translateY(8px);
+  will-change: transform, opacity;
+}
+
+/* Brand logo entrance */
+.brand .logo {
+  transform: translateY(-6px) scale(0.98);
+  animation: fadeIn 560ms cubic-bezier(.2,.9,.3,1) both;
+  animation-delay: 80ms;
+}
+
+/* Hero elements */
+.hero h1 {
+  animation: fadeIn 640ms cubic-bezier(.2,.9,.3,1) both;
+  animation-delay: 120ms;
+}
+.hero p {
+  animation: slideUp 720ms cubic-bezier(.2,.9,.3,1) both;
+  animation-delay: 220ms;
+}
+.hero .actions .btn {
+  animation: fadeIn 760ms cubic-bezier(.2,.9,.3,1) both;
+  animation-delay: 320ms;
+}
+
+/* Services - staggered cards */
+.services .service {
+  animation: slideUp 560ms cubic-bezier(.2,.9,.3,1) both;
+}
+.services .service:nth-child(1) { animation-delay: 120ms; }
+.services .service:nth-child(2) { animation-delay: 200ms; }
+.services .service:nth-child(3) { animation-delay: 280ms; }
+.services .service:nth-child(4) { animation-delay: 360ms; }
+.services .service:nth-child(5) { animation-delay: 440ms; }
+.services .service:nth-child(6) { animation-delay: 520ms; }
+
+/* Portfolio items - slight fade with stagger */
+.portfolio-grid .work {
+  transform: translateY(6px);
+  animation: fadeIn 540ms cubic-bezier(.2,.9,.3,1) both;
+}
+.portfolio-grid .work:nth-child(1) { animation-delay: 120ms; }
+.portfolio-grid .work:nth-child(2) { animation-delay: 200ms; }
+.portfolio-grid .work:nth-child(3) { animation-delay: 280ms; }
+
+/* Footer social icons entrance (staggered) */
+.jl-footer-modern .social-icons a {
+  transform: translateY(6px);
+  animation: fadeIn 520ms cubic-bezier(.2,.9,.3,1) both;
+}
+.jl-footer-modern .social-icons a:nth-child(1) { animation-delay: 120ms; }
+.jl-footer-modern .social-icons a:nth-child(2) { animation-delay: 200ms; }
+.jl-footer-modern .social-icons a:nth-child(3) { animation-delay: 280ms; }
+.jl-footer-modern .social-icons a:nth-child(4) { animation-delay: 360ms; }
+
+/* CTA subtle attention on load (single pulse) */
+.cta .btn-primary, .btn-primary.cta-btn {
+  animation: fadeIn 640ms cubic-bezier(.2,.9,.3,1) both;
+  animation-delay: 220ms;
+}
+
+/* Utility class to manually trigger entrance animations */
+.animate-on-load { opacity: 0; transform: translateY(8px); }
+.animate-on-load.animate-play { animation: fadeIn 640ms cubic-bezier(.2,.9,.3,1) both; }
+
+/* Respect user's reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .hero h1,
+  .hero p,
+  .hero .actions .btn,
+  .services .service,
+  .portfolio-grid .work,
+  .jl-footer-modern .social-icons a,
+  .brand .logo,
+  .cta .btn-primary { animation: none !important; transform: none !important; opacity: 1 !important; }
+}

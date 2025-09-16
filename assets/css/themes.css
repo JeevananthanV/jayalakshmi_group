@@ -1,0 +1,20 @@
+@import './variables.css';
+
+/* themes.css — light & dark theme overrides (prefers-color-scheme aware) */
+
+/* Default (dark) already set via variables; provide a light theme override */
+@media (prefers-color-scheme: light) {
+  :root {
+    --color-bg-900: #f7f9fb;
+    --color-bg-800: #eef3f7;
+    --color-muted: #4b5563;
+    --color-white: #071122;
+    --glass-border: rgba(3,10,22,0.04);
+  }
+  /* body { background: linear-gradient(180deg, var(--color-bg-900) 0%, var(--color-bg-800) 100%); color: var(--color-white); } */
+}
+
+/* Manual theme classes (JS can toggle .theme-dark / .theme-light on <html> or <body>) */
+.theme-light { 
+  /* --color-bg-900: #f7f9fb;  */
+  --color-bg-800: #eef3f7; --color-muted: #4b5563; --color-white: #071122; }

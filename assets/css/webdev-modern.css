@@ -1,0 +1,191 @@
+/* --- HERO SECTION STYLES (from webdev-hero-modern.css) --- */
+.webdev-hero-modern {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto 32px auto;
+  padding: 56px 24px 36px 24px;
+  background: linear-gradient(120deg, #e3eafc 0%, #f8fafc 100%);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px rgba(37,117,252,0.08);
+  text-align: center;
+  position: relative;
+  color: var(--text);
+}
+.webdev-hero-modern h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 18px;
+  letter-spacing: -1px;
+  font-family: 'Poppins', 'Inter', sans-serif;
+}
+.webdev-hero-modern p {
+  font-size: 1.25rem;
+  color: var(--text);
+  margin-bottom: 0;
+  font-weight: 400;
+  line-height: 1.6;
+}
+.webdev-hero-modern::after {
+  content: "";
+  position: absolute;
+  right: 32px;
+  bottom: 18px;
+  width: 80px;
+  height: 80px;
+  background: rgba(37,117,252,0.08);
+  border-radius: 50%;
+  z-index: 0;
+}
+@media (max-width: 700px) {
+  .webdev-hero-modern {
+    padding: 32px 8px 18px 8px;
+    border-radius: 12px;
+  }
+  .webdev-hero-modern h1 {
+    font-size: 2rem;
+  }
+  .webdev-hero-modern::after {
+    right: 8px;
+    bottom: 8px;
+    width: 48px;
+    height: 48px;
+  }
+}
+.webdev-section-modern {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+  background: var(--glass-bg, #fff);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+}
+
+.webdev-section-modern h2 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+  color: var(--primary, #2575fc);
+  letter-spacing: -1px;
+}
+
+.webdev-section-modern p {
+  font-size: 1.15rem;
+  color: var(--text, #222);
+  margin-bottom: 18px;
+  line-height: 1.7;
+}
+
+.webdev-features-modern {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 32px;
+  margin: 32px 0 40px;
+}
+
+.webdev-feature-card-modern {
+  background: var(--white, #fff);
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  padding: 28px 22px;
+  transition: box-shadow 0.2s;
+  border: 1px solid var(--glass-border, #e0e7ef);
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s cubic-bezier(.77,0,.18,1), transform 0.7s cubic-bezier(.77,0,.18,1), box-shadow 0.2s;
+}
+
+.webdev-feature-card-modern.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.webdev-feature-card-modern:hover {
+  box-shadow: 0 8px 32px rgba(37,117,252,0.16);
+  border-color: var(--primary, #2575fc);
+  background: linear-gradient(120deg, #e3eafc 0%, #f8fafc 100%);
+  transform: translateY(-6px) scale(1.03);
+}
+
+.webdev-feature-card-modern h4 {
+  font-size: 1.18rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--primary, #2575fc);
+}
+
+.webdev-feature-card-modern p {
+  font-size: 1rem;
+  color: var(--text, #222);
+  margin-bottom: 0;
+}
+
+.webdev-section-modern h3 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-top: 36px;
+  margin-bottom: 12px;
+  color: var(--primary, #2575fc);
+}
+
+.webdev-section-modern .btn {
+  margin-top: 24px;
+  font-size: 1.08rem;
+  padding: 12px 32px;
+  border-radius: 8px;
+  background: var(--primary, #2575fc);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(37,117,252,0.08);
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.webdev-section-modern .btn:hover {
+  background: #174ea6;
+}
+
+@media (max-width: 700px) {
+  .webdev-section-modern {
+    padding: 24px 8px 32px;
+    border-radius: 12px;
+  }
+  .webdev-features-modern {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+    .webdev-section-modern {
+      background: linear-gradient(135deg, #f8fafc 0%, #e3eafc 100%);
+      border: 1px solid #e0e7ef;
+    }
+
+    .webdev-feature-card-modern {
+      position: relative;
+      overflow: hidden;
+    }
+    .webdev-feature-card-modern::before {
+      content: "";
+      position: absolute;
+      top: -40px; left: -40px;
+      width: 80px; height: 80px;
+      background: rgba(37,117,252,0.08);
+      border-radius: 50%;
+      z-index: 0;
+    }
+    .webdev-feature-card-modern h4, .webdev-feature-card-modern p {
+      position: relative;
+      z-index: 1;
+    }
+
+    .webdev-section-modern h2, .webdev-section-modern h3 {
+      font-family: 'Poppins', 'Inter', sans-serif;
+      letter-spacing: -0.5px;
+    }
+
+    .webdev-section-modern .btn {
+      box-shadow: 0 4px 16px rgba(37,117,252,0.10);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }

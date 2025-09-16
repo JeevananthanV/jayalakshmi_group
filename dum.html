@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mobile Navbar</title>
+  <style>
+    :root {
+      --accent-color: #2d7ff9;
+      --surface: #fff;
+      --bg-800: #e2e6ee;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+    }
+
+    /* Overlay */
+    .mobile-nav-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 34, 34, 0.45);
+      z-index: 99;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    .mobile-nav-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Mobile Nav */
+    .mobile-nav {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 90vw;
+      max-width: 340px;
+      height: 100vh;
+      background: var(--surface);
+      box-shadow: -2px 0 24px rgba(44, 62, 80, 0.1);
+      z-index: 100;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(.4, 0, .2, 1);
+      display: flex;
+      flex-direction: column;
+      padding: 2rem 1.2rem 1.2rem;
+    }
+    .mobile-nav.open {
+      transform: none;
+    }
+
+    .close-mobile-nav {
+      background: none;
+      border: none;
+      font-size: 1.7rem;
+      color: var(--accent-color);
+      align-self: flex-end;
+      margin-bottom: 1rem;
+      cursor: pointer;
+    }
+
+    .nav-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .nav-links a {
+      font-size: 1.1rem;
+      padding: 0.7rem 0.5rem;
+      color: #222;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-links a.active,
+    .nav-links a:hover,
+    .nav-links a:focus {
+      background: var(--bg-800);
+      color: var(--accent-color);
+      outline: none;
+    }
+
+    /* Dropdown */
+    .dropdown > a {
+      cursor: pointer;
+      position: relative;
+    }
+
+    .dropdown > a::after {
+      content: "▾";
+      margin-left: 6px;
+      font-size: 1.1em;
+      color: var(--accent-color);
+    }
+
+    .dropdown-menu {
+      display: none;
+      flex-direction: column;
+      background: var(--surface);
+      box-shadow: 0 8px 32px rgba(44, 62, 80, 0.08);
+      border-radius: 0 0 12px 12px;
+      margin-top: 0.2rem;
+      padding: 0.5rem 0;
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: opacity 0.35s, transform 0.35s;
+    }
+
+    .dropdown.open > .dropdown-menu {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* CTA */
+    .nav-cta {
+      margin-top: 2rem;
+      display: block;
+      text-align: center;
+      background: var(--accent-color);
+      color: #fff;
+      padding: 0.9rem 1.5rem;
+      border-radius: 12px;
+      font-weight: 700;
+      box-shadow: 0 4px 24px rgba(44, 62, 80, 0.08);
+      transition: background 0.2s, transform 0.2s;
+      text-decoration: none;
+    }
+
+    .nav-cta:hover,
+    .nav-cta:focus {
+      background: #1a2233;
+      transform: scale(1.03);
+      color: #fff;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 44px;
+      height: 44px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      z-index: 101;
+    }
+
+    .hamburger span,
+    .hamburger span::before,
+    .hamburger span::after {
+      display: block;
+      background: #222;
+      height: 3px;
+      width: 28px;
+      border-radius: 2px;
+      transition: transform 0.3s, opacity 0.3s;
+      position: relative;
+    }
+
+    .hamburger span::before,
+    .hamburger span::after {
+      content: '';
+      position: absolute;
+      left: 0;
+    }
+
+    .hamburger span::before { top: -8px; }
+    .hamburger span::after { top: 8px; }
+
+    /* Utility */
+    .u-flex {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      position: relative;
+      z-index: 1; /* Keep below overlay */
+    }
+
+    /* Hide header actions when overlay is active */
+    .mobile-nav-overlay.active ~ .u-flex {
+      pointer-events: none;
+      opacity: 0.3;
+    }
+
+    @media (min-width: 901px) {
+      .mobile-nav,
+      .mobile-nav-overlay,
+      .hamburger {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Loading Spinner -->
+<div id="page-loader" class="page-loader" aria-label="Loading" role="status">
+  <div class="loader-spinner"></div>
+</div>
+  <!-- Decorative blobs -->
+  <div class="deco-blob blob-1" aria-hidden="true"></div>
+  <div class="deco-blob blob-2" aria-hidden="true"></div>
+
+  <!-- HEADER / NAV -->
+<header class="header" role="banner" aria-label="Main header">
+  <div class="container header-inner" role="navigation" aria-label="Primary navigation">
+    <a href="index.html" class="brand" aria-label="Jayalakshmi Group home">
+      <div class="logo" aria-hidden="true">
+        <img src="assets/images/jg.png" alt="Jayalakshmi Group logo" />
+      </div>
+      <div class="name">
+        <strong>Jayalakshmi Group</strong><br>
+        <small>BPO & IT Services</small>
+      </div>
+    </a>
+    <nav class="nav" aria-label="Main menu">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="underline-link active" aria-current="page">Home</a></li>
+        <li><a href="about.html" class="underline-link">About</a></li>
+        <li class="dropdown" aria-haspopup="true">
+          <a href="#" aria-expanded="false" class="underline-link">Services <span class="caret"></span></a>
+          <div class="dropdown-menu" role="menu" aria-label="Services submenu" id="services-menu">
+            <a href="digital-marketing.html" role="menuitem" class="underline-link">Digital Marketing</a>
+            <a href="web-development.html" role="menuitem" class="underline-link">Web Development</a>
+            <a href="design.html" role="menuitem" class="underline-link">Design</a>
+            <a href="xml-html.html" role="menuitem" class="underline-link">XML & HTML</a>
+            <a href="voice-process.html" role="menuitem" class="underline-link">Voice Process</a>
+            <a href="non-voice-process.html" role="menuitem" class="underline-link">Non-Voice Process</a>
+            <a href="epub-pdf-accessibility.html" role="menuitem" class="underline-link">EPUB & PDF Accessibility</a>
+          </div>
+        </li>
+        <li><a href="career.html" class="underline-link">Career</a></li>
+        <li><a href="contact.html" class="underline-link">Contact</a></li>
+      </ul>
+    </nav>
+    <!-- Mobile Nav Overlay -->
+    <div class="mobile-nav-overlay" id="mobile-nav-overlay" tabindex="-1" aria-hidden="true"></div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile menu" aria-modal="true" role="dialog">
+      <button class="close-mobile-nav" id="close-mobile-nav" aria-label="Close menu"><i class="fas fa-times"></i></button>
+      <ul class="nav-links">
+        <li><a href="index.html" aria-current="page" class="underline-link active">Home</a></li>
+        <li><a href="about.html" class="underline-link">About</a></li>
+        <li class="dropdown" aria-haspopup="true">
+          <a href="#" aria-expanded="false" class="underline-link">Services ▾</a>
+          <div class="dropdown-menu" role="menu" aria-label="Services submenu">
+            <a href="digital-marketing.html" role="menuitem" class="underline-link">Digital Marketing</a>
+            <a href="web-development.html" role="menuitem" class="underline-link">Web Development</a>
+            <a href="design.html" role="menuitem" class="underline-link">Design</a>
+            <a href="xml-html.html" role="menuitem" class="underline-link">XML & HTML</a>
+            <a href="voice-process.html" role="menuitem" class="underline-link">Voice Process</a>
+            <a href="non-voice-process.html" role="menuitem" class="underline-link">Non-Voice Process</a>
+            <a href="epub-pdf-accessibility.html" role="menuitem" class="underline-link">EPUB & PDF Accessibility</a>
+          </div>
+        </li>
+        <li><a href="career.html" class="underline-link">Career</a></li>
+        <li><a href="contact.html" class="underline-link">Contact</a></li>
+      </ul>
+      <a class="nav-cta" href="contact.html">Get a Quote</a>
+    </nav>
+    <div class="u-flex" role="group" aria-label="Header actions">
+      <a class="nav-cta" href="contact.html">Get a Quote</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links-mobile">
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+  <!-- Overlay -->
+  <div class="mobile-nav-overlay" id="mobile-nav-overlay" tabindex="-1" aria-hidden="true"></div>
+
+  <!-- Mobile Nav -->
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile menu" aria-modal="true" role="dialog">
+    <button class="close-mobile-nav" id="close-mobile-nav" aria-label="Close menu">✕</button>
+    <ul class="nav-links" id="nav-links-mobile">
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li class="dropdown" aria-haspopup="true">
+        <a href="#" aria-expanded="false">Services</a>
+        <div class="dropdown-menu" role="menu" aria-label="Services submenu">
+          <a href="#">Digital Marketing</a>
+          <a href="#">Web Development</a>
+          <a href="#">Design</a>
+          <a href="#">XML & HTML</a>
+          <a href="#">Voice Process</a>
+          <a href="#">Non-Voice Process</a>
+          <a href="#">EPUB & PDF Accessibility</a>
+        </div>
+      </li>
+      <li><a href="#">Career</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="#">Get a Quote</a>
+  </nav>
+
+  <!-- Header -->
+  <div class="u-flex" role="group" aria-label="Header actions">
+    <a class="nav-cta" href="#">Get a Quote</a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links-mobile">
+      <span></span>
+    </button>
+  </div>
+
+  <!-- Internal JavaScript -->
+  <script>
+     </script>
+</body>
+</html>

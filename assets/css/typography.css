@@ -1,0 +1,39 @@
+@import './variables.css';
+
+/* typography.css
+  typography.css - typographic helpers and scale
+*/
+body { font-family: var(--font-sans); font-size: 16px; line-height: 1.45; }
+
+.h-1 { font-size: clamp(1.6rem, 3.4vw, 2.8rem); font-weight:800; letter-spacing:-0.02em; }
+.h-2 { font-size: clamp(1.25rem, 2.6vw, 1.8rem); font-weight:700; }
+.h-3 { font-size: 1rem; font-weight: 600; }
+
+.lead { font-size: 1.02rem; color: var(--muted); }
+.small { font-size: 0.85rem; color: var(--muted); }
+.u-muted { color: var(--muted); }
+
+@media (min-width: 768px) {
+  .h-1 { font-size: 2.2rem; }
+  .h-2 { font-size: 1.5rem; }
+}
+
+/* Section titles */
+.section-title {
+  font-size: 2.4rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 2rem;
+  text-align: center;
+  color: #1a2233;
+  line-height: 1.2;
+}
+.about__vision .section-title,
+.about__csr .section-title {
+  color: var(--accent);
+}
+
+/* Underline link helper */
+.underline-link { position: relative; display: inline-block; color: inherit; }
+.underline-link::after { content: ''; position: absolute; left:0; right:0; height:2px; bottom:-4px; background: linear-gradient(90deg,var(--primary),var(--accent)); transform: scaleX(0); transform-origin: left center; transition: transform var(--trans); }
+.underline-link:hover::after, .underline-link:focus::after { transform: scaleX(1); }

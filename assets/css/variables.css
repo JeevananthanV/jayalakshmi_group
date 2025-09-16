@@ -1,0 +1,51 @@
+:root {
+  /* Colors */
+  /* --bg-900: grey;     */
+     /* deep background - pure black */
+  --bg-800: #111827;       /* secondary background - dark gray */
+  --surface: #ffffff;      /* surface cards / panels - white */
+  --primary: #1e40af;      /* primary - royal blue */
+  --accent: #2563eb;       /* accent - vibrant blue */
+  --accent-color: var(--primary); /* lighter accent for highlights */
+  --muted: #9ca3af;        /* subdued gray for text/icons */
+  --text: var(--bg-800);         /* soft light blue for text */
+  --white: #ffffff;
+  --black: #000000;
+  --success: #10b981;      /* emerald green */
+  --danger: #ef4444;       /* red alert */
+
+  /* Spacing (8px baseline) */
+  --space-xxs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-xxl: 48px;
+
+  /* Radii & shadows */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --shadow-1: 0 6px 20px rgba(0,0,0,0.45);
+  --shadow-2: 0 12px 40px rgba(0,0,0,0.55);
+  --shadow-md: 0 4px 24px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+
+  /* Transitions */
+  --trans-fast: 160ms;
+  --trans: 320ms cubic-bezier(.2,.9,.3,1);
+  --transition: 300ms cubic-bezier(.2,.9,.3,1);
+
+  /* Layout */
+  --container-max: 1200px;
+
+  /* Type */
+  --font-sans: 'Inter', 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  --font-heading: 'Poppins', 'Inter', Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', 'Courier New', monospace;
+
+  /* Helpers */
+  --brand-gradient: linear-gradient(90deg,var(--primary),var(--accent));
+  --glass-border: rgba(255,255,255,0.08);
+}

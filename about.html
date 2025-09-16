@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About | Jayalakshmi Group</title>
+  <!-- Styles consolidated (single entrypoint) -->
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/landing-modern.css">
+
+  <!-- Site interactions (modular ES modules) -->
+  <script type="module" src="assets/js/main.js" defer></script>
+
+  <!-- Web fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome CDN for social icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+  <!-- ================== JavaScript ================== -->
+  <script src="assets/js/utils.js" defer></script>
+  <script src="assets/js/scroll.js" defer></script>
+  <script src="assets/js/navbar.js" defer></script>
+  <script src="assets/js/form.js" defer></script>
+  <script src="assets/js/modal.js" defer></script>
+  <script src="assets/js/animations.js" defer></script>
+  <script src="assets/js/marketing.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/main.js" type="module" defer></script>
+  <meta name="description" content="About Jayalakshmi Group — Digital Marketing, Web Development, Design, BPO & Accessibility services based in Salem, Tamil Nadu." />
+</head>
+<body>
+  <!-- Loading Spinner -->
+<div id="page-loader" class="page-loader" aria-label="Loading" role="status">
+  <div class="loader-spinner"></div>
+</div>
+  <!-- Decorative blobs -->
+  <div class="deco-blob blob-1" aria-hidden="true"></div>
+  <div class="deco-blob blob-2" aria-hidden="true"></div>
+
+  <!-- HEADER / NAV -->
+<header class="header" role="banner" aria-label="Main header">
+  <div class="container header-inner" role="navigation" aria-label="Primary navigation">
+    <a href="index.html" class="brand" aria-label="Jayalakshmi Group home">
+      <div class="logo" aria-hidden="true">
+        <img src="assets/images/jg.png" alt="Jayalakshmi Group logo" />
+      </div>
+      <div class="name">
+        <strong>Jayalakshmi Group</strong><br>
+        <small>BPO & IT Services</small>
+      </div>
+    </a>
+    <nav class="nav" aria-label="Main menu">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="underline-link active" aria-current="page">Home</a></li>
+        <li><a href="about.html" class="underline-link">About</a></li>
+        <li class="dropdown" aria-haspopup="true">
+          <a href="#" aria-expanded="false" class="underline-link">Services <span class="caret"></span></a>
+          <div class="dropdown-menu" role="menu" aria-label="Services submenu" id="services-menu">
+            <a href="digital-marketing.html" role="menuitem" class="underline-link">Digital Marketing</a>
+            <a href="web-development.html" role="menuitem" class="underline-link">Web Development</a>
+            <a href="design.html" role="menuitem" class="underline-link">Design</a>
+            <a href="xml-html.html" role="menuitem" class="underline-link">XML & HTML</a>
+            <a href="voice-process.html" role="menuitem" class="underline-link">Voice Process</a>
+            <a href="non-voice-process.html" role="menuitem" class="underline-link">Non-Voice Process</a>
+            <a href="epub-pdf-accessibility.html" role="menuitem" class="underline-link">EPUB & PDF Accessibility</a>
+          </div>
+        </li>
+        <li><a href="career.html" class="underline-link">Career</a></li>
+        <li><a href="contact.html" class="underline-link">Contact</a></li>
+      </ul>
+    </nav>
+    <!-- Mobile Nav Overlay -->
+    <div class="mobile-nav-overlay" id="mobile-nav-overlay" tabindex="-1" aria-hidden="true"></div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile menu" aria-modal="true" role="dialog">
+      <button class="close-mobile-nav" id="close-mobile-nav" aria-label="Close menu"><i class="fas fa-times"></i></button>
+      <ul class="nav-links">
+        <li><a href="index.html" aria-current="page" class="underline-link active">Home</a></li>
+        <li><a href="about.html" class="underline-link">About</a></li>
+        <li class="dropdown" aria-haspopup="true">
+          <a href="#" aria-expanded="false" class="underline-link">Services ▾</a>
+          <div class="dropdown-menu" role="menu" aria-label="Services submenu">
+            <a href="digital-marketing.html" role="menuitem" class="underline-link">Digital Marketing</a>
+            <a href="web-development.html" role="menuitem" class="underline-link">Web Development</a>
+            <a href="design.html" role="menuitem" class="underline-link">Design</a>
+            <a href="xml-html.html" role="menuitem" class="underline-link">XML & HTML</a>
+            <a href="voice-process.html" role="menuitem" class="underline-link">Voice Process</a>
+            <a href="non-voice-process.html" role="menuitem" class="underline-link">Non-Voice Process</a>
+            <a href="epub-pdf-accessibility.html" role="menuitem" class="underline-link">EPUB & PDF Accessibility</a>
+          </div>
+        </li>
+        <li><a href="career.html" class="underline-link">Career</a></li>
+        <li><a href="contact.html" class="underline-link">Contact</a></li>
+      </ul>
+      <a class="nav-cta" href="contact.html">Get a Quote</a>
+    </nav>
+    <div class="u-flex" role="group" aria-label="Header actions">
+      <a class="nav-cta" href="contact.html">Get a Quote</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links-mobile">
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <!-- Hero Section -->
+  <section class="about-hero-unique">
+    <div class="container">
+      <h2>About Jayalakshmi Group</h2>
+      <p>Empowering businesses with innovative digital solutions since our inception.</p>
+    </div>
+  </section>
+
+  <!-- About Content -->
+  <section class="about-content-unique">
+    <div class="container">
+      <h3>Who We Are</h3>
+      <p>
+        Jayalakshmi Group is a leading digital solutions provider specializing in 
+        <strong>Digital Marketing</strong>, <strong>Web Development</strong>, 
+        <strong>Creative Design</strong>, and <strong>Content Solutions</strong>. 
+        We partner with businesses to help them grow, transform, and succeed in the modern digital world.
+      </p>
+      <p>
+        Our team consists of passionate strategists, designers, developers, and marketers who bring years of experience 
+        and creativity to every project. We believe in building long-term relationships with our clients, 
+        understanding their unique needs, and delivering solutions that drive real business results.
+      </p>
+      <p>
+        With a strong presence in Salem, Tamil Nadu, and clients across India, we have helped startups, SMEs, 
+        and established brands achieve their digital goals. Our commitment to quality, transparency, and innovation 
+        sets us apart in the industry.
+      </p>
+    </div>
+  </section>
+
+  <!-- Mission Section -->
+  <section class="about-mission-unique">
+    <div class="container">
+      <h3>Our Mission</h3>
+      <p>
+        Our mission is to deliver innovative, reliable, and sustainable solutions 
+        that empower businesses to reach new heights. We strive to combine 
+        creativity and technology to provide measurable results for our clients.
+      </p>
+      <p>
+        We are dedicated to continuous learning and improvement, ensuring our services remain at the forefront of industry trends. 
+        By leveraging the latest tools and techniques, we help our clients stay ahead of the competition 
+        and adapt to the ever-changing digital landscape.
+      </p>
+    </div>
+  </section>
+
+  <!-- Vision Section -->
+  <section class="about-vision-unique">
+    <div class="container">
+      <h3>Our Vision</h3>
+      <p>
+        To be recognized as a trusted global partner in digital services, 
+        enabling brands to create lasting impressions in the minds of their audience.
+      </p>
+      <p>
+        We envision a future where every business, regardless of size, can harness the power of digital technology 
+        to achieve growth and success. Our vision is to foster a culture of innovation, collaboration, 
+        and excellence that inspires both our team and our clients.
+      </p>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="about-values-unique">
+    <div class="container">
+      <h3>Our Values</h3>
+      <ul class="values-list">
+        <li>Innovation & Creativity — We encourage new ideas and creative problem-solving in every project.</li>
+        <li>Integrity & Transparency — We operate with honesty and openness, building trust with our clients and partners.</li>
+        <li>Customer-Centric Approach — Our clients' success is our top priority; we listen, adapt, and deliver tailored solutions.</li>
+        <li>Excellence in Delivery — We strive for the highest standards in everything we do, from strategy to execution.</li>
+        <li>Teamwork & Collaboration — We believe in the power of working together, sharing knowledge, and supporting each other.</li>
+        <li>Continuous Learning — We invest in ongoing education and skill development to stay ahead in the digital world.</li>
+        <li>Community Impact — We aim to make a positive difference in our local community through responsible business practices.</li>
+      </ul>
+    </div>
+  </section>
+
+  
+
+  <!-- Leadership Team -->
+  <!-- <section class="about-team-unique">
+    <div class="container">
+      <h3>Leadership Team</h3>
+      <div class="team-grid">
+        <div class="team-member">
+          <img src="assets/images/alex-kotliarskyi-ourQHRTE2IM-unsplash.jpg" alt="CEO" />
+          <h4>Arun Kumar</h4>
+          <p>Chief Executive Officer</p>
+        </div>
+        <div class="team-member">
+          <img src="assets/images/team2.jpg" alt="CTO" />
+          <h4>Priya Sharma</h4>
+          <p>Chief Technology Officer</p>
+        </div>
+        <div class="team-member">
+          <img src="assets/images/team3.jpg" alt="Head of Marketing" />
+          <h4>Ramesh B</h4>
+          <p>Head of Marketing</p>
+        </div>
+        <div class="team-member">
+          <img src="assets/images/team4.jpg" alt="Creative Director" />
+          <h4>Deepa R</h4>
+          <p>Creative Director</p>
+        </div>
+      </div>
+    </div>
+  </section> -->
+
+
+
+  <!-- CSR Section -->
+  <section class="about-csr-unique">
+    <div class="container">
+      <h3>Corporate Social Responsibility</h3>
+      <p>
+        We believe in giving back to society. Jayalakshmi Group actively participates in 
+        local community initiatives including digital literacy programs, women empowerment 
+        workshops, and supporting local entrepreneurs in Salem.
+      </p>
+      <p>
+        Our team regularly contributes to environmental sustainability projects such as tree 
+        plantation drives and promoting eco-friendly work practices. 
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQs -->
+  <section class="about-faq-unique">
+    <div class="container">
+      <h3>Frequently Asked Questions</h3>
+      <div class="faq-item">
+        <h4>Do you work with startups?</h4>
+        <p>Yes, we love working with startups and SMEs. We tailor our services to fit your budget and scale with your growth.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Where are you located?</h4>
+        <p>Our headquarters is in Salem, Tamil Nadu, India, but we serve clients across the country and globally.</p>
+      </div>
+      <div class="faq-item">
+        <h4>What industries do you serve?</h4>
+        <p>We have worked with retail, education, healthcare, IT, eCommerce, manufacturing, and more.</p>
+      </div>
+      <div class="faq-item">
+        <h4>How can I get started?</h4>
+        <p>You can reach us through our <a href="contact.html">Contact page</a> to request a free consultation and proposal.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FOOTER (canonical) -->
+  <footer class="jl-footer-modern" role="contentinfo" aria-label="Site footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <!-- Brand -->
+        <div class="footer-col footer-brand">
+          <a href="index.html" class="brand" aria-label="Jayalakshmi Group homepage">
+            <div class="logo" aria-hidden="true">JG</div>
+            <div>
+              <strong>Jayalakshmi Group</strong>
+              <div class="small">BPO & IT Services</div>
+              <div class="footer-tagline">
+                <p class="small u-muted">
+                  Empowering businesses with digital marketing, web development, design and outsourcing solutions from Salem, Tamil Nadu.
+                </p>
+              </div>
+            </div>
+          </a><br>
+        </div>
+
+        <!-- Services -->
+        <div class="footer-col footer-services">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="digital-marketing.html">Digital Marketing</a></li>
+            <li><a href="web-development.html">Web Development</a></li>
+            <li><a href="design.html">Design</a></li>
+            <li><a href="xml-html.html">XML & HTML</a></li>
+            <li><a href="voice-process.html">Voice Process</a></li>
+            <li><a href="non-voice-process.html">Non-Voice Process</a></li>
+            <li><a href="epub-pdf-accessibility.html">EPUB & PDF Accessibility</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-col footer-contact">
+          <h4>Contact</h4>
+          <address class="footer-meta">
+            <small>Email</small>
+            <a href="mailto:admin@jayalakshmigroup.in">admin@jayalakshmigroup.in</a>
+            <small>Phone</small>
+            <a href="tel:+919876543210">+91 88705 60170</a>
+            <small>Address</small>
+            <div>No - 14, 1st Cross, Opp IIHT, Thillai Nagar, Ponnammapet, Salem, Tamil Nadu - 636001.</div>
+          </address>
+
+          <div class="social-icons" role="navigation" aria-label="Social links">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 Jayalakshmi Group. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
